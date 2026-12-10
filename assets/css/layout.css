@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Page shell
+   The body is a column so the main area can absorb the leftover height
+   and center its contents in the viewport.
+   ========================================================================== */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ==========================================================================
+   Site header
+   Title sits in the upper-left, navigation in the upper-right, with a thin
+   rule spanning the full width underneath.
+   ========================================================================== */
+
+.site-header {
+  border-bottom: var(--rule-weight) solid var(--color-rule);
+}
+
+/* Wraps so the navigation can drop onto its own row on narrow screens. */
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--space-md) var(--gutter);
+}
+
+.site-title {
+  font-size: var(--size-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.site-nav__list,
+.site-nav__submenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+
+/* One shared treatment for every top-level item, link or dropdown trigger. */
+.site-nav__list > li > a,
+.site-nav__summary,
+.site-nav-toggle {
+  font-size: var(--size-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav__summary:hover,
+.site-nav-toggle:hover {
+  color: var(--color-text);
+}
+
+/* The page being viewed, and the dropdown holding it.
+   Both are set by assets/js/navigation.js. */
+.site-nav [aria-current="page"],
+.site-nav__group.is-current > .site-nav__summary {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: var(--rule-weight);
+}
+
+/* --------------------------------------------------------------------------
+   Course Outcomes dropdown
+   Built on <details> so it still opens without JavaScript.
+   -------------------------------------------------------------------------- */
+
+.site-nav__group {
+  position: relative;
+}
+
+.site-nav__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  cursor: pointer;
+  list-style: none; /* hides the default disclosure triangle */
+}
+
+.site-nav__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Small chevron, drawn from two borders rather than an icon file. */
+.site-nav__summary::after {
+  content: "";
+  width: 0.3em;
+  height: 0.3em;
+  border-right: var(--rule-weight) solid currentColor;
+  border-bottom: var(--rule-weight) solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.15em;
+}
+
+.site-nav__group[open] > .site-nav__summary::after {
+  rotate: 225deg;
+  translate: 0 0.1em;
+}
+
+.site-nav__submenu {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+/* Outcome titles are sentence case: they read as titles, not as labels. */
+.site-nav__submenu a {
+  font-size: var(--size-sm);
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Menu button
+   Only ever shown on narrow screens, and only once the script has made the
+   navigation collapsible.
+   -------------------------------------------------------------------------- */
+
+.site-nav-toggle {
+  display: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Page body
+   ========================================================================== */
+
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter);
+}
+
+/* Variant for the homepage: one block of text centered in the viewport. */
+.page--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.page-title {
+  font-size: var(--size-title);
+}
+
+.page--centered .page-title {
+  font-size: var(--size-display);
+}
+
+.page-intro {
+  margin-top: var(--space-md);
+  max-width: var(--measure);
+  font-size: var(--size-lead);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Wide screens
+   The dropdown becomes a floating panel once there is room beside the page.
+   ========================================================================== */
+
+@media (min-width: 60rem) {
+  .site-nav__submenu {
+    position: absolute;
+    inset-block-start: calc(100% + var(--space-sm));
+    inset-inline-start: 0;
+    z-index: 2;
+    min-width: 17rem;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--color-bg);
+    border: var(--rule-weight) solid var(--color-rule);
+  }
+}
+
+/* ==========================================================================
+   Narrow screens
+   The links stack into a column. With the script running they also collapse
+   behind the Menu button; without it they simply stay open.
+   ========================================================================== */
+
+@media (max-width: 59.9375rem) {
+  .site-nav {
+    flex-basis: 100%;
+    margin-block-start: var(--space-sm);
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .site-nav__submenu {
+    padding-block-start: var(--space-xs);
+    padding-inline-start: var(--space-sm);
+    gap: var(--space-xs);
+  }
+
+  .site-header__inner[data-nav-collapsible] .site-nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-header__inner[data-nav-collapsible] .site-nav {
+    display: none;
+  }
+
+  .site-header__inner[data-nav-open] .site-nav {
+    display: block;
+  }
+
+  .page {
+    padding-block: var(--space-lg);
+  }
+}

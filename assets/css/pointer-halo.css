@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Pointer halo
+   A soft circle that trails the mouse, a faint pale glint on the red cloth
+   behind the text. Purely decorative: assets/js/pointer-halo.js refuses to
+   create it on touch devices or when reduced motion is requested.
+   ========================================================================== */
+
+.pointer-halo {
+  --halo-size: 9rem;
+  --halo-ink: 244 234 211; /* --color-text as RGB channels, for use with alpha */
+  --halo-strength: 0.07;
+
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: -1; /* behind page content, above the page background */
+  width: var(--halo-size);
+  height: var(--halo-size);
+
+  /* Pull the box back by half its size so the circle centers on the cursor. */
+  margin-block-start: calc(var(--halo-size) / -2);
+  margin-inline-start: calc(var(--halo-size) / -2);
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgb(var(--halo-ink) / var(--halo-strength)),
+    rgb(var(--halo-ink) / 0)
+  );
+
+  /* The script writes these two values on every frame. */
+  translate: var(--halo-x, 50vw) var(--halo-y, 50vh);
+  scale: 1;
+
+  opacity: 0;
+  pointer-events: none;
+  will-change: translate;
+  transition: opacity 400ms linear, scale 300ms ease-out;
+}
+
+/* Set once the mouse has been seen, and removed when it leaves the window. */
+.pointer-halo.is-visible {
+  opacity: 1;
+}
+
+/* Widens slightly while the mouse is over a link. */
+.pointer-halo.is-hovering {
+  scale: 1.5;
+}

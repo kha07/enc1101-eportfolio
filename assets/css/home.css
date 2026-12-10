@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Home: red book title page
+   Loaded only by index.html. The homepage is set like the title page of a
+   cloth-bound book. The red, cream and gilt colors themselves are site-wide
+   tokens in base.css; this file only lays out the title page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Title page
+   A double gilt frame, as if stamped into the cover.
+   -------------------------------------------------------------------------- */
+
+.title-page {
+  width: 100%;
+  max-width: 42rem;
+  padding: var(--space-xl) var(--space-lg);
+  border: var(--rule-weight) solid var(--color-gilt);
+  outline: var(--rule-weight) solid var(--color-gilt);
+  outline-offset: 6px;
+  text-align: center;
+}
+
+.title-page__title {
+  margin-block-start: 0;
+  font-size: var(--size-display);
+  letter-spacing: 0.01em;
+}
+
+/* A short gilt rule under the title. */
+.title-page__rule {
+  width: 4.5rem;
+  margin: var(--space-md) auto 0;
+  border: 0;
+  border-block-start: var(--rule-weight) solid var(--color-gilt);
+}
+
+.title-page__subtitle {
+  margin-block-start: var(--space-md);
+  font-size: var(--size-lead);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Contents
+   A book's table of contents: a thin rule, a small gilt label, then the
+   pages in reading order. Outcome numbers are set in gilt.
+   -------------------------------------------------------------------------- */
+
+.contents {
+  max-width: 24rem;
+  margin: var(--space-lg) auto 0;
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--rule-weight) solid var(--color-rule);
+}
+
+.contents__title,
+.contents__group {
+  font-size: var(--size-sm);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-gilt);
+}
+
+.contents__group {
+  margin-block-start: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.contents__list {
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents__list li + li {
+  margin-block-start: 0.35rem;
+}
+
+.contents__list--last {
+  margin-block-start: var(--space-md);
+}
+
+.contents__list--numbered {
+  counter-reset: outcome;
+  text-align: start;
+  display: inline-block;
+}
+
+.contents__list--numbered li {
+  counter-increment: outcome;
+}
+
+.contents__list--numbered li::before {
+  content: counter(outcome);
+  display: inline-block;
+  width: 1.75rem;
+  color: var(--color-gilt);
+}
+
+.contents a {
+  color: var(--color-text);
+  text-decoration: none;
+  border-block-end: var(--rule-weight) solid transparent;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.contents a:hover,
+.contents a:focus-visible {
+  color: var(--color-gilt);
+  border-block-end-color: currentColor;
+}
+
+.title-page__begin {
+  display: inline-block;
+  margin-block-start: var(--space-lg);
+  font-size: var(--size-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-gilt);
+  border-block-end: var(--rule-weight) solid transparent;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.title-page__begin:hover,
+.title-page__begin:focus-visible {
+  color: var(--color-text);
+  border-block-end-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Narrow screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  .title-page {
+    padding: var(--space-lg) var(--space-md);
+    outline-offset: 4px;
+  }
+}

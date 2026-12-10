@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Design tokens
+   Every color, size, and spacing value used on the site lives here.
+   Change a value once and it updates everywhere.
+   ========================================================================== */
+
+:root {
+  /* Color: a red cloth-bound book with cream pages of type and gilt rules.
+     Contrast on the red (WCAG AA needs 4.5:1 for text): text ~9.8:1,
+     muted ~7.3:1, gilt ~5.6:1. --color-rule is for lines only, not text. */
+  --color-bg: #6b1a1f;          /* book cloth */
+  --color-text: #f4ead3;        /* cream */
+  --color-text-muted: #dccaa6;  /* cream, a shade quieter */
+  --color-rule: #a8834e;        /* gilt, dimmed for hairlines */
+  --color-gilt: #d2ae68;        /* gilt, for stamped lines and small accents */
+
+  /* Typefaces: a book serif first, with widely installed fallbacks. */
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-body);
+
+  /* Type scale. The fluid sizes grow with the viewport. */
+  --size-sm: 0.8125rem;
+  --size-base: 1.0625rem;
+  --size-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --size-title: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --size-display: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem);
+
+  --leading-tight: 1.1;
+  --leading-body: 1.75;
+  --tracking-wide: 0.09em;
+
+  /* Spacing */
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Layout */
+  --page-width: 64rem;
+  --measure: 34rem; /* comfortable reading width for body copy */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --rule-weight: 1px;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Base elements
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* A soft darkening toward the edges, like light falling on a cover.
+     The darkest edge only raises text contrast, never lowers it. */
+  background-image: radial-gradient(
+    ellipse at 50% 40%,
+    rgb(255 255 255 / 0.04),
+    rgb(0 0 0 / 0.28) 100%
+  );
+  background-attachment: fixed;
+}
+
+/* Selected text: gilt highlight with red type, so it stays legible. */
+::selection {
+  background-color: var(--color-gilt);
+  color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.measure {
+  max-width: var(--measure);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* Visible only once focused, for keyboard users. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-sm);
+  inset-block-start: -4rem;
+  z-index: 1;
+  padding: var(--space-2xs) var(--space-sm);
+  background-color: var(--color-bg);
+  border: var(--rule-weight) solid var(--color-text);
+  font-size: var(--size-sm);
+}
+
+.skip-link:focus {
+  inset-block-start: var(--space-sm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}

@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Prose
+   Long-form page content: a single centered reading column, with the same
+   hairline rules and serif type used elsewhere on the site.
+   Loaded only by pages that carry written content.
+   ========================================================================== */
+
+.prose {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.prose p {
+  margin-block-start: var(--space-md);
+}
+
+/* The outcome wording as published in the course outcomes. */
+.outcome-definition {
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   Letter
+   Set like a printed letter: salutation and closing kept flush left, with a
+   little more space around them than between body paragraphs.
+   -------------------------------------------------------------------------- */
+
+.prose .letter__salutation {
+  margin-block-start: var(--space-lg);
+}
+
+.prose .letter__closing {
+  margin-block-start: var(--space-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Sections
+   -------------------------------------------------------------------------- */
+
+.page-section {
+  margin-block-start: var(--space-xl);
+}
+
+.section-title {
+  font-size: var(--size-lead);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Quotations
+   Indented and set a little smaller, the way a block quotation is set in a
+   printed book, with a hairline rule to separate two quotations in a row.
+   -------------------------------------------------------------------------- */
+
+.prose blockquote {
+  margin: var(--space-lg) 0 var(--space-lg) 0;
+  padding-inline-start: var(--space-md);
+  border-inline-start: var(--rule-weight) solid var(--color-rule);
+}
+
+.prose blockquote p {
+  margin-block-start: 0;
+  font-size: var(--size-base);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Document embed
+   Wider than the reading column, since a page of a document needs the room.
+   -------------------------------------------------------------------------- */
+
+.document {
+  margin-block-start: var(--space-lg);
+}
+
+.document__title {
+  margin-block-end: var(--space-md);
+  font-style: italic;
+}
+
+/* Proportioned like a letter-size page, so the embedded page is not cropped. */
+.document__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 17 / 22;
+  max-height: 85vh;
+  border: var(--rule-weight) solid var(--color-rule);
+  background-color: var(--color-bg);
+}
+
+.document__actions {
+  margin-block-start: var(--space-sm);
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.document__actions a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: var(--rule-weight);
+}
+
+.document__actions a:hover {
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   Major projects
+   A small, spaced label for the project number above a larger bold serif
+   title, like a part heading in a book; a hairline rule between projects.
+   -------------------------------------------------------------------------- */
+
+.project__number {
+  font-size: var(--size-sm);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.project__title {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--size-title);
+  font-weight: 700;
+}
+
+.project-divider {
+  max-width: var(--measure);
+  margin: var(--space-xl) auto;
+  border: 0;
+  border-block-start: var(--rule-weight) solid var(--color-rule);
+}
+
+/* --------------------------------------------------------------------------
+   Narrow screens
+   Phone PDF viewers are unreliable inside a frame, so the frame is given a
+   taller shape and the link below it remains the dependable way through.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  .document__frame {
+    aspect-ratio: 3 / 4;
+    max-height: 70vh;
+  }
+}
